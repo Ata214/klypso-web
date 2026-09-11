@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klypso AI — Privacy Policy</title>
+<meta name="description" content="How Klypso AI handles your data — AI video & image creation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050508; --card:rgba(255,255,255,.035); --border:rgba(255,255,255,.08);
+  --text:#e8e8ee; --muted:#9a9aa8; --dim:#6e6e7c;
+  --accent:#8b8bff; --gold:#ffd60a; --pink:#ff6482; --green:#30d158; --orange:#ff9f0a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  line-height:1.7; overflow-x:hidden; min-height:100vh;
+}
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;will-change:transform}
+.b1{width:560px;height:560px;background:#4b3df0;top:-180px;left:-120px;animation:drift1 26s ease-in-out infinite alternate}
+.b2{width:480px;height:480px;background:#b83df0;top:20%;right:-160px;animation:drift2 32s ease-in-out infinite alternate}
+.b3{width:420px;height:420px;background:#0a84ff;bottom:-140px;left:22%;animation:drift3 38s ease-in-out infinite alternate}
+.b4{width:300px;height:300px;background:#ff375f;top:55%;left:-100px;opacity:.28;animation:drift2 30s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(120px,90px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-90px,130px) scale(1.1)}}
+@keyframes drift3{to{transform:translate(60px,-110px) scale(1.18)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:3px 3px}
+
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);
+  background:rgba(5,5,8,.72);border-bottom:1px solid var(--border)}
+.hwrap{max-width:880px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:linear-gradient(135deg,#5e5ce6,#bf5af2);
+  box-shadow:0 4px 18px rgba(122,92,255,.45)}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.2px}
+.brand span{background:linear-gradient(90deg,#8b8bff,#ff6482);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hspace{flex:1}
+.lang{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.03)}
+.lang button{background:transparent;border:0;color:var(--muted);padding:7px 16px;font:600 12.5px 'Inter';cursor:pointer;transition:.25s}
+.lang button.active{background:linear-gradient(135deg,#5e5ce6,#bf5af2);color:#fff}
+
+.wrap{max-width:880px;margin:0 auto;padding:0 22px 90px}
+.hero{padding:64px 0 30px;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.3px}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green)}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,6vw,52px);
+  letter-spacing:-1.5px;line-height:1.08;margin:18px 0 14px;font-weight:700}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8b8bff 0%,#bf5af2 45%,#ff6482 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:15.5px;max-width:520px;margin:0 auto}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;
+  padding:26px 28px;margin-top:18px;backdrop-filter:blur(8px);
+  transition:border-color .3s, transform .3s}
+.card:hover{border-color:rgba(139,139,255,.25)}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sec-ico{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;background:rgba(139,139,255,.1);border:1px solid rgba(139,139,255,.22)}
+h2{font-family:'Space Grotesk',sans-serif;font-size:20px;letter-spacing:-.4px;font-weight:700}
+.card p,.card li{color:#b9b9c5;font-size:14.5px}
+.card strong{color:var(--text)}
+ul{padding-left:20px;margin:8px 0}
+li{margin:7px 0}
+a{color:#9f9fff;text-decoration:none;border-bottom:1px dotted rgba(159,159,255,.4)}
+a:hover{color:#c3c3ff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.mini{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:16px;padding:16px}
+.mini .ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:10px}
+.mini h3{font-size:14px;font-weight:700;margin-bottom:5px;color:var(--text)}
+.mini p{font-size:13px;color:var(--muted);line-height:1.55}
+
+.callout{border:1px solid rgba(255,214,10,.25);
+  background:linear-gradient(160deg,rgba(255,214,10,.06),rgba(191,90,242,.05));
+  border-radius:22px;padding:24px 26px;margin-top:18px;position:relative;overflow:hidden}
+.callout:before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,214,10,.5),transparent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;color:#d9d9e3;
+  background:rgba(255,255,255,.05);border:1px solid var(--border)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px}
+th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;
+  text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
+td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:#b9b9c5;vertical-align:top}
+tr:hover td{background:rgba(255,255,255,.02)}
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--dim)}
+
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:640px){.steps{grid-template-columns:1fr}}
+.step{background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:16px;padding:18px}
+.step .n{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font:700 13px 'Space Grotesk';color:#fff;margin-bottom:10px;
+  background:linear-gradient(135deg,#5e5ce6,#bf5af2)}
+.step h3{font-size:14px;margin-bottom:4px;color:var(--text)}
+.step p{font-size:13px;color:var(--muted)}
+
+.rights{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:10px}
+@media(max-width:560px){.rights{grid-template-columns:1fr}}
+.right{display:flex;gap:9px;font-size:13.5px;color:#b9b9c5;align-items:flex-start}
+.right svg{flex-shrink:0;margin-top:3px}
+
+footer{margin-top:40px;padding-top:26px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+footer p{color:var(--dim);font-size:12.5px}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}
+  .blob{animation:none}}
+@media(max-width:640px){.hero{padding:44px 0 20px}.card{padding:20px 18px}}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="grain"></div>
+
+<header><div class="hwrap">
+  <div class="logo">🎬</div>
+  <div class="brand">Klypso <span>AI</span></div>
+  <div class="hspace"></div>
+  <div class="lang">
+    <button id="btn-en" class="active" onclick="show('en')">EN</button>
+    <button id="btn-tr" onclick="show('tr')">TR</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="chip"><i></i><span id="chip-t">Last updated · September 11, 2026</span></div>
+    <h1 id="h1">Privacy <em>Policy</em></h1>
+    <p class="sub" id="sub">How Klypso AI handles your data — written in plain language, because your trust matters.</p>
+  </div>
+
+  <!-- ═══ ENGLISH ═══ -->
+  <div id="sec-en">
+
+    <div class="card reveal">
+      <p><strong>Klypso AI</strong> ("Klypso", "we", "us") is an AI-powered video and image creation
+      app. This policy explains what we collect, why, and the control you have. Questions?
+      <a href="mailto:support@klypso.ai">support@klypso.ai</a></p>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">📦</div><h2>What we collect</h2></div>
+      <div class="grid">
+        <div class="mini"><div class="ic" style="background:rgba(139,139,255,.12)">📧</div>
+          <h3>Account</h3><p>Email, name and user ID when you sign up — managed by Appwrite Cloud (EU, Frankfurt).</p></div>
+        <div class="mini"><div class="ic" style="background:rgba(191,90,242,.12)">🖼️</div>
+          <h3>Your content</h3><p>Prompts you write, optional reference photos you upload, and the videos &amp; images you generate.</p></div>
+        <div class="mini"><div class="ic" style="background:rgba(255,214,10,.1)">⚡</div>
+          <h3>Points &amp; purchases</h3><p>Points balance, bonuses and subscription tier. Purchases run through Google Play / Apple and RevenueCat — we never see your card.</p></div>
+        <div class="mini"><div class="ic" style="background:rgba(255,100,130,.1)">📣</div>
+          <h3>Ads (free tier)</h3><p>Rewarded ads served by Google AdMob, which may use your Advertising ID per your device settings.</p></div>
+      </div>
+      <p style="margin-top:14px">We run <strong>no analytics SDKs</strong> of our own and <strong>never sell</strong> your personal data.</p>
+    </div>
+
+    <div class="callout reveal">
+      <div class="sec-head"><div class="sec-ico" style="background:rgba(255,214,10,.12);border-color:rgba(255,214,10,.25)">🤖</div>
+        <h2>AI processing — please read</h2></div>
+      <p>To generate your content, your <strong>prompt text and reference photos are sent to
+      third-party AI providers</strong> that perform the generation for us:</p>
+      <div class="tags">
+        <span class="tag">Cloudflare Workers AI</span><span class="tag">Together AI</span>
+        <span class="tag">Pollinations</span><span class="tag">Modal Labs</span>
+        <span class="tag">Appwrite Cloud · EU</span>
+      </div>
+      <p style="margin-top:12px">They process it solely to produce your result. Please don't upload photos of other
+      people without permission, and never submit illegal content.</p>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">🛠️</div><h2>How we use it</h2></div>
+      <ul>
+        <li>Create your account and keep you signed in</li>
+        <li>Generate, store and show your videos &amp; images</li>
+        <li>Maintain points, bonuses and subscription entitlements</li>
+        <li>Serve rewarded ads and credit rewards</li>
+        <li>Provide support and prevent abuse</li>
+      </ul>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">🗂️</div><h2>Storage &amp; retention</h2></div>
+      <p>Everything lives on Appwrite Cloud (Frankfurt, EU) and is kept until you delete it or
+      delete your account. <strong>Uninstalling the app does not delete your account or cloud
+      content</strong> — use the deletion options below.</p>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">🫵</div><h2>Your choices &amp; rights</h2></div>
+      <div class="rights">
+        <div class="right"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#30d158" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#30d158" stroke-width="2" stroke-linecap="round"/></svg>Access &amp; export your Library any time</div>
+        <div class="right"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#30d158" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#30d158" stroke-width="2" stroke-linecap="round"/></svg>Delete single items or your whole account</div>
+        <div class="right"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#30d158" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#30d158" stroke-width="2" stroke-linecap="round"/></svg>Opt out of ad personalization in device settings</div>
+        <div class="right"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#30d158" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#30d158" stroke-width="2" stroke-linecap="round"/></svg>GDPR / KVKK requests via email</div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico" style="background:rgba(255,100,130,.1);border-color:rgba(255,100,130,.25)">🗑️</div>
+        <h2>Account deletion</h2></div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>In the app</h3>
+          <p><strong>Profile → Account → Delete Account.</strong> Permanently removes your profile,
+          points, jobs and generated files. Cannot be undone.</p></div>
+        <div class="step"><div class="n">2</div><h3>Without the app</h3>
+          <p>Email <a href="mailto:support@klypso.ai">support@klypso.ai</a> from your registered
+          address with the subject <em>"Delete my account"</em>.</p></div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">🔒</div><h2>Children &amp; security</h2></div>
+      <p>The Service is not directed to children under 13 (16 in the EEA) and we don't knowingly
+      collect their data. We protect data with HTTPS everywhere, scoped server keys and
+      permission-controlled storage — and review our infrastructure continuously.</p>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">📜</div><h2>Changes</h2></div>
+      <p>We may update this policy as the Service evolves — the date at the top always shows the
+      current version, and material changes are announced in the app.</p>
+    </div>
+
+    <footer>
+      <p>© 2025 Klypso AI — All rights reserved.</p>
+      <p><a href="mailto:support@klypso.ai">support@klypso.ai</a></p>
+    </footer>
+  </div>
+
+  <!-- ═══ TÜRKÇE ═══ -->
+  <div id="sec-tr" style="display:none">
+
+    <div class="card reveal">
+      <p><strong>Klypso AI</strong>, yapay zeka destekli video ve görsel üretim uygulamasıdır. Bu
+      politika ne topladığımızı, nedenini ve elinizdeki kontrolleri açıklar. Sorularınız:
+      <a href="mailto:support@klypso.ai">support@klypso.ai</a></p>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">📦</div><h2>Ne topluyoruz</h2></div>
+      <div class="grid">
+        <div class="mini"><div class="ic" style="background:rgba(139,139,255,.12)">📧</div>
+          <h3>Hesap</h3><p>Kayıt olduğunda e-posta, ad ve kullanıcı kimliği — Appwrite Cloud (AB, Frankfurt) üzerinde.</p></div>
+        <div class="mini"><div class="ic" style="background:rgba(191,90,242,.12)">🖼️</div>
+          <h3>İçeriğiniz</h3><p>Yazdığınız promptlar, isteğe bağlı yüklediğiniz referans fotoğraflar ve ürettiğiniz videolar &amp; görseller.</p></div>
+        <div class="mini"><div class="ic" style="background:rgba(255,214,10,.1)">⚡</div>
+          <h3>Puan &amp; satın alma</h3><p>Puan bakiyesi, bonuslar ve abonelik seviyesi. Satın almalar Google Play / Apple ve RevenueCat üzerinden — kartınızı asla görmeyiz.</p></div>
+        <div class="mini"><div class="ic" style="background:rgba(255,100,130,.1)">📣</div>
+          <h3>Reklamlar (ücretsiz)</h3><p>Google AdMob'in sunduğu ödüllü reklamlar; cihaz ayarlarınıza bağlı olarak Reklam Kimliği kullanılabilir.</p></div>
+      </div>
+      <p style="margin-top:14px">Kendi analitik SDK'mızı kullanmıyoruz ve kişisel verilerinizi <strong>asla satmıyoruz</strong>.</p>
+    </div>
+
+    <div class="callout reveal">
+      <div class="sec-head"><div class="sec-ico" style="background:rgba(255,214,10,.12);border-color:rgba(255,214,10,.25)">🤖</div>
+        <h2>Yapay zeka işleme — önemli</h2></div>
+      <p>İçeriğinizi üretmek için <strong>prompt metniniz ve referans fotoğraflarınız üretimi yapan
+      üçüncü taraf AI sağlayıcılarına iletilir</strong>:</p>
+      <div class="tags">
+        <span class="tag">Cloudflare Workers AI</span><span class="tag">Together AI</span>
+        <span class="tag">Pollinations</span><span class="tag">Modal Labs</span>
+        <span class="tag">Appwrite Cloud · AB</span>
+      </div>
+      <p style="margin-top:12px">Bunlar veriyi yalnızca sonucunuzu üretmek için işler. Başkalarının fotoğraflarını
+      izinsiz yüklemeyin; yasadışı içerik göndermeyin.</p>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">🛠️</div><h2>Nasıl kullanırız</h2></div>
+      <ul>
+        <li>Hesabınızı oluşturmak ve oturumunuzu sürdürmek</li>
+        <li>Videolarınızı ve görsellerinizi üretmek, saklamak, göstermek</li>
+        <li>Puan, bonus ve abonelik haklarınızı korumak</li>
+        <li>Ödüllü reklam gösterip ödül tanımlamak</li>
+        <li>Destek sağlamak ve kötüye kullanımı önlemek</li>
+      </ul>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">🗂️</div><h2>Depolama ve saklama</h2></div>
+      <p>Her şey Appwrite Cloud (Frankfurt, AB) üzerinde durur; siz silene veya hesabınızı
+      kapatana kadar tutulur. <strong>Uygulamayı silmek hesabınızı ve bulut içeriğinizi
+      silmez</strong> — aşağıdaki silme seçeneklerini kullanın.</p>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">🫵</div><h2>Seçimleriniz ve haklarınız</h2></div>
+      <div class="rights">
+        <div class="right"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#30d158" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#30d158" stroke-width="2" stroke-linecap="round"/></svg>Kitaplığınıza istediğiniz an erişin, dışa aktarın</div>
+        <div class="right"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#30d158" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#30d158" stroke-width="2" stroke-linecap="round"/></svg>Tekil içerikleri veya tüm hesabı silin</div>
+        <div class="right"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#30d158" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#30d158" stroke-width="2" stroke-linecap="round"/></svg>Cihaz ayarlarından reklam kişiselleştirmeyi kapatın</div>
+        <div class="right"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#30d158" stroke-width="2"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#30d158" stroke-width="2" stroke-linecap="round"/></svg>KVKK / GDPR talepleri e-posta ile</div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico" style="background:rgba(255,100,130,.1);border-color:rgba(255,100,130,.25)">🗑️</div>
+        <h2>Hesap silme</h2></div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Uygulama içinde</h3>
+          <p><strong>Profil → Hesap → Hesabı Sil.</strong> Profil, puanlar, işler ve üretilen
+          dosyalar kalıcı silinir. Geri alınamaz.</p></div>
+        <div class="step"><div class="n">2</div><h3>Uygulama olmadan</h3>
+          <p>Kayıtlı adresinizden konusu <em>"Hesabımı sil"</em> olan bir e-postayı
+          <a href="mailto:support@klypso.ai">support@klypso.ai</a> adresine gönderin.</p></div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">🔒</div><h2>Çocuklar ve güvenlik</h2></div>
+      <p>Hizmet 13 yaş altına (AEP'de 16) yönelik değildir; verilerini bilerek toplamayız.
+      Verileriniz her yerde HTTPS, kapsamı sınırlı sunucu anahtarları ve yetki kontrollü depolama
+      ile korunur; altyapımızı sürekli gözden geçiririz.</p>
+    </div>
+
+    <div class="card reveal">
+      <div class="sec-head"><div class="sec-ico">📜</div><h2>Değişiklikler</h2></div>
+      <p>Hizmet geliştikçe bu politikayı güncelleyebiliriz — üstteki tarih her zaman güncel
+      sürümü gösterir; önemli değişiklikler uygulama içinde duyurulur.</p>
+    </div>
+
+    <footer>
+      <p>© 2025 Klypso AI — Tüm hakları saklıdır.</p>
+      <p><a href="mailto:support@klypso.ai">support@klypso.ai</a></p>
+    </footer>
+  </div>
+</div>
+
+<script>
+function show(lang){
+  document.getElementById('sec-en').style.display = lang==='en' ? 'block':'none';
+  document.getElementById('sec-tr').style.display = lang==='tr' ? 'block':'none';
+  document.getElementById('btn-en').className = lang==='en' ? 'active':'';
+  document.getElementById('btn-tr').className = lang==='tr' ? 'active':'';
+  document.documentElement.lang = lang;
+  document.getElementById('h1').innerHTML = lang==='en' ? 'Privacy <em>Policy</em>' : 'Gizlilik <em>Politikası</em>';
+  document.getElementById('sub').textContent = lang==='en'
+    ? 'How Klypso AI handles your data — written in plain language, because your trust matters.'
+    : 'Klypso AI verilerinizi nasıl işler — açık bir dille yazıldı, çünkü güveniniz önemli.';
+  document.getElementById('chip-t').textContent = lang==='en'
+    ? 'Last updated · September 11, 2026' : 'Son güncelleme · 11 Eylül 2026';
+  document.title = lang==='en' ? 'Klypso AI — Privacy Policy' : 'Klypso AI — Gizlilik Politikası';
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.08});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
